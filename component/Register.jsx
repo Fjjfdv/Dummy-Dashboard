@@ -16,7 +16,8 @@ const Register = () => {
     const onSubmit = async (e) => {
         e.preventDefault();
         try {
-            const data = await fetch("http://localhost:5000/api/register", {
+         //   const data = await fetch("http://localhost:5000/api/register", {
+         const response = await fetch("https://dummy-dashboard-backend-1.onrender.com/api/register", {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json"

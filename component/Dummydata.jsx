@@ -12,7 +12,8 @@ const Dummydata = () => {
     useEffect(() => {
         const fetchData = async () => {
             try {
-                const data = await fetch("http://localhost:5000/api/user")
+                // const data = await fetch("http://localhost:5000/api/user")
+                const data = await fetch("https://dummy-dashboard-backend-1.onrender.com/api/user")
                 const Data = await data.json();
                 console.log(Data);
                 setData(Data);
