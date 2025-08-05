@@ -1,0 +1,51 @@
+import { useState } from "react";
+import './RL.css'
+
+const Login = () => {
+    const [state, setState] = useState({
+        email: "",
+        password: ""
+    })
+    const onChange = (e) => {
+        const { name, value } = e.target;
+        setState((prev) => ({
+            ...prev, [name]: value
+        }))
+    }
+    const onSubmit = async (e) => {
+        e.preventDefault();
+        try {
+            const data = await fetch("http://localhost:5000/api/login", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(state)
+            })
+            if (data.ok) {
+                console.log("Login Successfully");
+                alert("Login Successfully")
+            }
+            else {
+                alert("Login Failed");
+            }
+            setState({
+                email: "",
+                password: ""
+            })
+        } catch (error) {
+            console.log(error);
+        }
+    }
+    return (
+        <div className="container">
+            <h1>Login</h1>
+            <form onSubmit={onSubmit} className="form">
+                <input type="text" name="email" value={state.email} placeholder="Enter your email" onChange={onChange} />
+                <input type="text" name="password" value={state.password} placeholder="Enter password" onChange={onChange} />
+                <button type="submit" className="btn">Login</button>
+            </form>
+        </div>
+    )
+}
+export default Login;
